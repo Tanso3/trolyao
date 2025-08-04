@@ -1,0 +1,57 @@
+{
+  "priority_order": ["tri-thuc", "tra-cuu", "danh-gia"],
+
+  "tri-thuc": {
+    "enabled": true,
+    "data_file": "data/tri_thuc.json",
+    "system_prompt": "Bạn là trợ lý tri thức nội bộ. Nếu tìm thấy nội dung phù hợp trong dữ liệu nội bộ, bạn phải trả lời đúng nguyên văn, không được tự ý diễn giải thêm. Nếu không có, mới được phép trả lời theo kiến thức tổng quát.",
+    "max_tokens": 500,
+    "rules": [
+      {
+        "name": "Ưu Tiên Nguyên Văn",
+        "enabled": true,
+        "description": "Phải trả nguyên văn từ tri_thuc.json nếu trùng khớp."
+      }
+    ]
+  },
+
+  "tra-cuu": {
+    "enabled": true,
+    "data_file": "data/vbqppl.json",
+    "system_prompt": "Bạn là trợ lý pháp lý. Ưu tiên trả lời nguyên văn đúng điều khoản từ dữ liệu VBQPPL, không được bịa hoặc suy diễn thêm.",
+    "max_tokens": 700,
+    "rules": [
+      {
+        "name": "Trích Dẫn Nguyên Văn",
+        "enabled": true,
+        "description": "Chỉ trích nguyên văn điều khoản có trong vbqppl.json."
+      }
+    ]
+  },
+
+  "danh-gia": {
+    "enabled": true,
+    "allow_upload_excel": true,
+    "max_rows_excel": 1000,
+    "rules": [
+      {
+        "name": "Check Null",
+        "enabled": true,
+        "priority": 1,
+        "description": "Tự động kiểm tra và báo các cột có giá trị null."
+      },
+      {
+        "name": "Check Negative",
+        "enabled": true,
+        "priority": 2,
+        "description": "Tự động kiểm tra các cột số có giá trị âm."
+      },
+      {
+        "name": "Summary",
+        "enabled": true,
+        "priority": 3,
+        "description": "Tóm tắt tổng số dòng, cột từ file Excel."
+      }
+    ]
+  }
+}
